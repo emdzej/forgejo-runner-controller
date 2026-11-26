@@ -1,0 +1,19 @@
+# See internal/config/config.go for all options.
+name: default
+forgejo:
+  url: https://forgejo.example.org
+  # Optional: how runner pods reach Forgejo, e.g. an in-cluster service.
+  # runnerURL: http://forgejo-http.forgejo.svc:3000
+  tokenFile: /var/run/secrets/forgejo/token
+maxPods: 10
+pools:
+  - name: docker
+    labels:
+      - docker:docker://node:22-bookworm
+      - ubuntu-latest:docker://node:22-bookworm
+    maxPods: 5
+    # Keep a pod for the next job for this long after its last one.
+    idleTimeout: 5m
+    dindResources:
+      requests: {cpu: 500m, memory: 1Gi}
+      limits: {memory: 4Gi}
